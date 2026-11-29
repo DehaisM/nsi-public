@@ -1,0 +1,359 @@
+exercices:
+
+  # --- Questions de cours ---------------------------------------------------------
+
+  - id: base-octet
+    numero: 350
+    titre: Un octet
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: qcm
+    enonce: Combien de bits contient un octet ?
+    choix: ["8", "2", "10", "16"]
+    explication: |
+      Un octet est une suite de 8 bits, par exemple `10010101`.
+    cours: "Thématique 2, chapitre 1, introduction"
+
+  - id: base-valeurs-n-bits
+    numero: 351
+    titre: Combien de valeurs ?
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: reponse
+    enonce: Combien de valeurs différentes peut-on écrire avec 6 bits ?
+    indication: "Un nombre"
+    reponses: ["64", "2^6"]
+    calcul: "2 ** 6"
+    explication: |
+      Avec n bits, on écrit 2ⁿ valeurs différentes : 2⁶ = 64, de `000000` à `111111`.
+    cours: "Thématique 2, chapitre 1, Combien de bits faut-il ?"
+
+  - id: base-plus-grand-octet
+    numero: 352
+    titre: Le plus grand sur 8 bits
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: reponse
+    enonce: Quel est le plus grand entier que l'on peut écrire sur 8 bits ?
+    indication: "Un nombre"
+    reponses: ["255"]
+    calcul: "2 ** 8 - 1"
+    explication: |
+      Avec 8 bits, on écrit les entiers de 0 à 2⁸ - 1 = 255, soit `11111111`.
+    cours: "Thématique 2, chapitre 1, Combien de bits faut-il ?"
+
+  - id: base-poids-bit
+    numero: 353
+    titre: Le poids d'un bit
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: qcm
+    enonce: Dans un nombre binaire, quel est le poids du 5e bit en partant de la droite ?
+    choix: ["16", "5", "32", "10"]
+    explication: |
+      En partant de la droite, les poids sont 1, 2, 4, 8, 16... : le 5e bit a pour poids 2⁴ = 16.
+    cours: "Thématique 2, chapitre 1, En base 2"
+
+  - id: base-chiffre-d
+    numero: 354
+    titre: Le chiffre D
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: reponse
+    enonce: Quelle est la valeur du chiffre hexadécimal `D` ?
+    indication: "Un nombre"
+    reponses: ["13"]
+    explication: |
+      Après 0 à 9 viennent A = 10, B = 11, C = 12, D = 13, E = 14 et F = 15.
+    cours: "Thématique 2, chapitre 1, En base 16"
+
+  - id: base-hexa-4-bits
+    numero: 355
+    titre: Un chiffre hexadécimal
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: qcm
+    enonce: Combien de bits faut-il pour écrire un chiffre hexadécimal ?
+    choix: ["4", "16", "8", "2"]
+    explication: |
+      Avec 4 bits, on écrit 16 valeurs, de `0000` à `1111` : autant que de chiffres en base 16, car 16 = 2⁴.
+    cours: "Thématique 2, chapitre 1, Du binaire à l'hexadécimal, et retour"
+
+  - id: base-octet-hexa
+    numero: 356
+    titre: Un octet en hexadécimal
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: qcm
+    enonce: Combien de chiffres hexadécimaux faut-il pour écrire un octet ?
+    choix: ["2", "4", "8", "1"]
+    explication: |
+      Un octet fait 8 bits, soit deux paquets de 4 bits : deux chiffres hexadécimaux, de `00` à `FF`.
+    cours: "Thématique 2, chapitre 1, Du binaire à l'hexadécimal, et retour"
+
+  - id: base-pair
+    numero: 357
+    titre: Pair ou impair ?
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: qcm
+    enonce: Le nombre binaire `1011010` est-il pair ?
+    choix:
+      - "Oui, car il se termine par 0"
+      - "Non, car il contient plus de 1 que de 0"
+      - "Non, car il commence par 1"
+      - "On ne peut pas savoir sans le convertir en base 10"
+    explication: |
+      Tous les poids sont pairs, sauf le dernier, 2⁰ = 1. Si le dernier bit vaut 0, le nombre est une somme de nombres pairs : il est pair.
+    cours: "Thématique 2, chapitre 1, Exercices d'entraînement"
+
+  - id: base-multiple-16
+    numero: 358
+    titre: Un 0 à la fin en hexadécimal
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: qcm
+    enonce: Un nombre hexadécimal se termine par `0`. Que peut-on en dire ?
+    choix:
+      - "C'est un multiple de 16"
+      - "C'est un multiple de 10"
+      - "Il est impair"
+      - "Il vaut forcément 0"
+    explication: |
+      Tous les poids (16, 256, 4096...) sont des multiples de 16, sauf le dernier, 1, qui est multiplié par le chiffre 0.
+    cours: "Thématique 2, chapitre 1, Exercices d'entraînement"
+
+  - id: base-depassement
+    numero: 359
+    titre: Le dépassement de capacité
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: qcm
+    enonce: Une machine calcule `11111111 + 1` et range le résultat dans un octet (8 bits, pas un de plus). Que contient l'octet ?
+    choix:
+      - "`00000000` : le 9e bit est perdu"
+      - "`100000000`"
+      - "`11111111` : l'octet ne peut pas aller plus haut"
+      - "`11111112`"
+    explication: |
+      255 + 1 = 256 = `100000000`, qui demande 9 bits. Dans un octet, le 9e bit est perdu : il reste `00000000`, c'est-à-dire 0. C'est un dépassement de capacité.
+    cours: "Thématique 2, chapitre 1, Combien de bits faut-il ?"
+
+  - id: base-somme-bits
+    numero: 360
+    titre: La taille d'une somme
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: reponse
+    enonce: Un entier `a` s'écrit sur 10 bits et un entier `b` sur 6 bits. Sur combien de bits, au plus, s'écrit `a + b` ?
+    indication: "Un nombre"
+    reponses: ["11"]
+    explication: |
+      La somme s'écrit sur au plus n + 1 bits, où n est la taille du plus grand : 10 + 1 = 11 bits.
+    cours: "Thématique 2, chapitre 1, Combien de bits faut-il ?"
+
+  - id: base-produit-bits
+    numero: 361
+    titre: La taille d'un produit
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: reponse
+    enonce: Un entier `a` s'écrit sur 10 bits et un entier `b` sur 6 bits. Sur combien de bits, au plus, s'écrit `a × b` ?
+    indication: "Un nombre"
+    reponses: ["16"]
+    explication: |
+      Le produit s'écrit sur au plus n + m bits : 10 + 6 = 16 bits, car a < 2¹⁰ et b < 2⁶ donnent a × b < 2¹⁶.
+    cours: "Thématique 2, chapitre 1, Combien de bits faut-il ?"
+
+  - id: base-couleur
+    numero: 362
+    titre: Une couleur en hexadécimal
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: qcm
+    enonce: Une page web utilise la couleur `#00FF00`. Les trois octets donnent, dans l'ordre, le rouge, le vert et le bleu. De quelle couleur s'agit-il ?
+    choix: ["Vert", "Rouge", "Bleu", "Blanc"]
+    explication: |
+      Rouge `00` = 0, vert `FF` = 255, bleu `00` = 0 : uniquement du vert, au maximum.
+    cours: "Thématique 2, chapitre 1, Du binaire à l'hexadécimal, et retour"
+
+  - id: base-adresse-mac
+    numero: 363
+    titre: La taille d'une adresse MAC
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: reponse
+    enonce: Une adresse MAC s'écrit avec 12 chiffres hexadécimaux. Combien d'octets occupe-t-elle ?
+    indication: "Un nombre"
+    reponses: ["6"]
+    calcul: "12 * 4 // 8"
+    explication: |
+      Chaque chiffre hexadécimal vaut 4 bits : 12 × 4 = 48 bits, soit 48 / 8 = 6 octets.
+    cours: "Thématique 2, chapitre 1, Du binaire à l'hexadécimal, et retour"
+
+  - id: base-chiffre-interdit
+    numero: 364
+    titre: Un chiffre qui n'existe pas
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: qcm
+    enonce: Le nombre `27` peut-il être écrit en base 5 ?
+    choix:
+      - "Non : en base 5, les chiffres vont de 0 à 4"
+      - "Oui, il vaut 2 × 5 + 7 = 17"
+      - "Oui, il vaut 27, comme en base 10"
+      - "Non : en base 5, un nombre a au plus un chiffre"
+    explication: |
+      En base b, on utilise les chiffres de 0 à b - 1 : en base 5, de 0 à 4. Le chiffre 7 n'existe pas.
+    cours: "Thématique 2, chapitre 1, Dans une base quelconque"
+
+  - id: base-deviner
+    numero: 365
+    titre: Deviner la base
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 3
+    type: reponse
+    enonce: Dans quelle base le nombre `100` vaut-il 49 ?
+    indication: "Un nombre"
+    reponses: ["7"]
+    explication: |
+      En base b, `100` vaut 1 × b² + 0 × b + 0 = b². Il faut donc b² = 49 : c'est la base 7.
+    cours: "Thématique 2, chapitre 1, Pour aller plus loin"
+
+  # --- Calculs tires au hasard ------------------------------------------------------
+
+  - id: hasard-bin-vers-dec
+    numero: 366
+    titre: "Au hasard : du binaire au décimal"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: generateur
+    generateur: bin-vers-dec
+    cours: "Thématique 2, chapitre 1, En base 2"
+
+  - id: hasard-dec-vers-bin
+    numero: 367
+    titre: "Au hasard : du décimal au binaire"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: generateur
+    generateur: dec-vers-bin
+    cours: "Thématique 2, chapitre 1, De la base 10 vers la base 2"
+
+  - id: hasard-hex-vers-dec
+    numero: 368
+    titre: "Au hasard : de l'hexadécimal au décimal"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: generateur
+    generateur: hex-vers-dec
+    cours: "Thématique 2, chapitre 1, En base 16"
+
+  - id: hasard-dec-vers-hex
+    numero: 369
+    titre: "Au hasard : du décimal à l'hexadécimal"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: generateur
+    generateur: dec-vers-hex
+    cours: "Thématique 2, chapitre 1, De la base 10 vers la base 16"
+
+  - id: hasard-bin-vers-hex
+    numero: 370
+    titre: "Au hasard : du binaire à l'hexadécimal"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: generateur
+    generateur: bin-vers-hex
+    cours: "Thématique 2, chapitre 1, Du binaire à l'hexadécimal, et retour"
+
+  - id: hasard-hex-vers-bin
+    numero: 371
+    titre: "Au hasard : de l'hexadécimal au binaire"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: generateur
+    generateur: hex-vers-bin
+    cours: "Thématique 2, chapitre 1, Du binaire à l'hexadécimal, et retour"
+
+  - id: hasard-addition-binaire
+    numero: 372
+    titre: "Au hasard : une addition en binaire"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: generateur
+    generateur: addition-binaire
+    cours: "Thématique 2, chapitre 1, Additionner en binaire"
+
+  - id: hasard-addition-hex
+    numero: 373
+    titre: "Au hasard : une addition en hexadécimal"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 3
+    type: generateur
+    generateur: addition-hex
+    cours: "Thématique 2, chapitre 1, Additionner en binaire : même méthode, en retenant dès 16"
+
+  - id: hasard-fois-deux
+    numero: 374
+    titre: "Au hasard : le double en binaire"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 1
+    type: generateur
+    generateur: fois-deux-binaire
+    cours: "Thématique 2, chapitre 1, En base 2"
+
+  - id: hasard-nombre-de-bits
+    numero: 375
+    titre: "Au hasard : combien de bits ?"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: generateur
+    generateur: nombre-de-bits
+    cours: "Thématique 2, chapitre 1, Combien de bits faut-il ?"
+
+  - id: hasard-base-b-vers-dec
+    numero: 376
+    titre: "Au hasard : d'une base quelconque au décimal"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 2
+    type: generateur
+    generateur: base-b-vers-dec
+    cours: "Thématique 2, chapitre 1, Dans une base quelconque"
+
+  - id: hasard-dec-vers-base-b
+    numero: 377
+    titre: "Au hasard : du décimal à une base quelconque"
+    notion: entiers-naturels
+    niveaux: [premiere]
+    difficulte: 3
+    type: generateur
+    generateur: dec-vers-base-b
+    cours: "Thématique 2, chapitre 1, Dans une base quelconque"

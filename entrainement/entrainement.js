@@ -40,10 +40,10 @@
     },
     premiere: {
       nom: "Première NSI",
-      intro: "Des exercices de Python, à faire quand on veut, en quelques minutes.",
+      intro: "Des exercices de Python et des questions sur le cours, à faire quand on veut, en quelques minutes.",
       jour: "Exo du jour",
       hasard: "Un exo au hasard",
-      consigneHasard: "Choisir des notions et une difficulté, puis tirer un exo au hasard parmi ceux qui correspondent. Rien de coché : tous les exos.",
+      consigneHasard: "Choisir des notions et une difficulté, puis tirer un exo au hasard parmi ceux qui correspondent, ou une série de 10 questions sur le cours. Rien de coché : tous les exos.",
       parties: "Notions",
       lignes: "Choisir un exo",
       consigne: "Chaque point est un exo, plein quand il est réussi. Ouvrir une notion pour voir ses exos. Après un exo, on passe au prochain pas encore réussi de la même notion.",
@@ -561,7 +561,7 @@
 
   function blocOnglets() {
     return el("div", { class: "entr-onglets", role: "tablist" },
-      [["exercices", "Exercices"], ["automatismes", "Automatismes"]].map(([onglet, nom]) => {
+      [["exercices", "Exercices"], ["automatismes", "Automatismes Python"]].map(([onglet, nom]) => {
         const actif = etat.onglet === onglet;
         return el("button", {
           class: "entr-onglet" + (actif ? " entr-onglet--actif" : ""),
@@ -970,7 +970,7 @@
         acquis(c) ? el("span", { class: "entr-badge" }, "acquis") : pastilles(etat.auto[c.id] ? etat.auto[c.id].serie : 0));
     return el("div", { class: "entr-automatismes" },
       el("p", { class: "entr-consigne" },
-        "Ce qu'il est important de maîtriser par cœur, en questions de quelques secondes. Objectif : " + ACQUIS +
+        "Les bases de Python à maîtriser par cœur, en questions de quelques secondes. Objectif : " + ACQUIS +
         " bonnes réponses d'affilée dans chaque compétence. Acquises : " + nbAcquis + " sur " + banque.competences.length + "."),
       themes.flatMap((theme) => [
         el("h2", { class: "entr-theme" }, theme),
