@@ -12,6 +12,20 @@ function versBinaire(n) {
 function versDecimal(bits) {
   return [...bits].reduce((v, b) => v * 2 + Number(b), 0);
 }
+const CHIFFRES = "0123456789ABCDEF";
+// Horner : chaque chiffre lu multiplie la valeur par la base, puis s'y ajoute.
+function versBase10(ecrit, base) {
+  return [...ecrit].reduce((v, c) => v * base + CHIFFRES.indexOf(c), 0);
+}
+// Divisions successives, restes lus du dernier au premier.
+function depuisBase10(n, base) {
+  let s = "";
+  do {
+    s = CHIFFRES[n % base] + s;
+    n = Math.floor(n / base);
+  } while (n > 0);
+  return s;
+}
 
 module.exports = function attendu(generateur, enonce) {
   const ip = (enonce.match(/(\d+)\.(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
@@ -56,6 +70,41 @@ module.exports = function attendu(generateur, enonce) {
       const y = Number(b);
       if (op === "/") return Number.isInteger(x / y) ? (x / y) + ".0" : String(x / y);
       return String(op === "//" ? (x - (x % y)) / y : op === "%" ? x % y : Math.pow(x, y));
+    }
+    // Premiere, entiers naturels : conversions refaites a la main, chiffre par chiffre.
+    case "bin-vers-dec":
+      return String(versBase10(enonce.match(/Convertir ([01]+) \(base 2\)/)[1], 2));
+    case "hex-vers-dec":
+      return String(versBase10(enonce.match(/Convertir ([0-9A-F]+) \(base 16\)/)[1], 16));
+    case "base-b-vers-dec": {
+      const [, chiffres, base] = enonce.match(/Convertir (\d+) \(base (\d)\)/);
+      return String(versBase10(chiffres, Number(base)));
+    }
+    case "dec-vers-bin":
+    case "dec-vers-hex":
+    case "dec-vers-base-b": {
+      const [, n, base] = enonce.match(/crire (\d+) en base (\d+)/);
+      return depuisBase10(Number(n), Number(base));
+    }
+    case "bin-vers-hex":
+      return depuisBase10(versBase10(enonce.match(/Convertir ([01]+) \(base 2\)/)[1], 2), 16);
+    case "hex-vers-bin":
+      return depuisBase10(versBase10(enonce.match(/Convertir ([0-9A-F]+) \(base 16\)/)[1], 16), 2);
+    case "addition-binaire": {
+      const [, a, b] = enonce.match(/Calculer ([01]+) \+ ([01]+)/);
+      return depuisBase10(versBase10(a, 2) + versBase10(b, 2), 2);
+    }
+    case "addition-hex": {
+      const [, a, b] = enonce.match(/Calculer ([0-9A-F]+) \+ ([0-9A-F]+)/);
+      return depuisBase10(versBase10(a, 16) + versBase10(b, 16), 16);
+    }
+    case "fois-deux-binaire":
+      return depuisBase10(2 * versBase10(enonce.match(/double de ([01]+)/)[1], 2), 2);
+    case "nombre-de-bits": {
+      let n = Number(enonce.match(/pour écrire (\d+)/)[1]);
+      let k = 0;
+      while (n > 0) { n = Math.floor(n / 2); k++; }
+      return String(k);
     }
     default:
       throw new Error("generateur inconnu : " + generateur);

@@ -163,6 +163,14 @@ une entrée dans `AVANT_LA_NOTION`.
 Pour envoyer un élève directement sur un exercice, utiliser le lien
 `https://nsi.mdehais.fr/entrainement/#/exo/<id>`.
 
+### Les questions de cours en Première
+
+Les thématiques sans Python (à partir de la Thématique 2, "Représentation des données") ont
+leurs notions dans l'onglet Exercices, avec seulement des QCM, des réponses courtes et des
+calculs tirés au hasard (`generateur`) : un outil pour s'entraîner et réviser le cours, sans
+exos Python (choix du prof). Exemple : la notion `entiers-naturels` (chapitre 1 : bases 2, 10
+et 16, addition, nombre de bits). Ces questions entrent dans la série de 10 questions.
+
 ### Les automatismes (Première)
 
 Des questions de quelques secondes, tirées au hasard à l'infini, une compétence à la fois

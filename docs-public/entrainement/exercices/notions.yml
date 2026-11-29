@@ -79,6 +79,7 @@ notions:
   - { id: listes, nom: "Listes" }
   - { id: grilles, nom: "Grilles" }
   - { id: tuples, nom: "Tuples" }
+  - { id: entiers-naturels, nom: "Entiers naturels" }
   - { id: internet-1, nom: "Internet, chapitre 1", niveau: seconde }
   - { id: internet-2, nom: "Internet, chapitre 2", niveau: seconde }
   - { id: programmation-1, nom: "Programmation, chapitre 1", niveau: seconde }

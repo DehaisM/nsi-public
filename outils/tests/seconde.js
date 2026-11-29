@@ -172,7 +172,7 @@ const texte = (p) => p.locator("#entr-app").innerText();
   await p.locator(".entr-niveaux button", { hasText: "Première NSI" }).click();
   t = await texte(p);
   verif("Première : les exercices de Python", (await p.locator(".entr-reseau .entr-arret").count()) === nbPremiere && /Exo du jour/i.test(t));
-  verif("Première : pas de série", (await p.locator("button", { hasText: "Série de" }).count()) === 0);
+  verif("Première : une série, pour les questions de cours", (await p.locator("button", { hasText: "Série de" }).count()) === 1);
   await p.goto(SITE + "SNT/");
   await p.locator(".md-content a[href*='seconde']").click();
   await p.waitForSelector(".entr-bilan");

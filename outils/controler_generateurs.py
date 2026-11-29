@@ -73,6 +73,36 @@ def attendu(nom, d):
         return str(valeur), bool(pas_vu) or hors or d["code"].count("\n") > 4
     if nom == "operation":
         return str(eval(f"{d['a']} {d['op']} {d['b']}")), d["op"] not in ("/", "//", "%", "**")
+    # Premiere, entiers naturels : Python refait chaque conversion avec int(texte, base) et format.
+    if nom == "bin-vers-dec":
+        return str(int(d["binaire"], 2)), not 5 <= int(d["binaire"], 2) <= 1023
+    if nom == "dec-vers-bin":
+        return format(d["n"], "b"), not 20 <= d["n"] <= 300
+    if nom == "hex-vers-dec":
+        return str(int(d["hexa"], 16)), not 26 <= int(d["hexa"], 16) <= 4095 or d["hexa"] != d["hexa"].upper()
+    if nom == "dec-vers-hex":
+        return format(d["n"], "X"), not 100 <= d["n"] <= 4000
+    if nom == "bin-vers-hex":
+        return format(int(d["binaire"], 2), "X"), not 70 <= int(d["binaire"], 2) <= 4095
+    if nom == "hex-vers-bin":
+        return format(int(d["hexa"], 16), "b"), not 26 <= int(d["hexa"], 16) <= 4095
+    if nom == "addition-binaire":
+        return format(int(d["a"], 2) + int(d["b"], 2), "b"), not all(9 <= int(x, 2) <= 63 for x in (d["a"], d["b"]))
+    if nom == "addition-hex":
+        return format(int(d["a"], 16) + int(d["b"], 16), "X"), not 40 <= int(d["a"], 16) <= 2000
+    if nom == "fois-deux-binaire":
+        return format(2 * int(d["binaire"], 2), "b"), not 5 <= int(d["binaire"], 2) <= 127
+    if nom == "nombre-de-bits":
+        return str(d["n"].bit_length()), not 3 <= d["n"] <= 5000
+    if nom == "base-b-vers-dec":
+        hors = not 3 <= d["base"] <= 9 or any(int(c) >= d["base"] for c in d["chiffres"])
+        return str(int(d["chiffres"], d["base"])), hors
+    if nom == "dec-vers-base-b":
+        n, b, chiffres = d["n"], d["base"], ""
+        while n:
+            n, r = divmod(n, b)
+            chiffres = str(r) + chiffres
+        return chiffres, not 3 <= d["base"] <= 9
     raise KeyError(nom)
 
 

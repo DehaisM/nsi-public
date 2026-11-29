@@ -260,7 +260,262 @@ const Generateurs = (function () {
         explication,
       };
     },
+
+    // --- Entiers naturels (Premiere, thematique 2, chapitre 1) ---------------------
+
+    "bin-vers-dec"(hasard) {
+      let n;
+      do n = entier(hasard, 5, 1023); while (bits1(n).length < 2);
+      const b = n.toString(2);
+      const p = bits1(n);
+      return {
+        resume: b,
+        donnees: { binaire: b },
+        enonce: "Convertir `" + b + "` (base 2) en base 10.",
+        indication: "Un nombre",
+        reponses: [String(n)],
+        explication: "Un bit à 1 garde la valeur de son poids, un bit à 0 donne 0. Les bits à 1 ont pour poids "
+          + liste(p.map(String)) + " : " + p.join(" + ") + " = " + n + ".",
+      };
+    },
+
+    "dec-vers-bin"(hasard) {
+      const n = entier(hasard, 20, 300);
+      const b = n.toString(2);
+      const reponses = [b];
+      if (b.length < 8) reponses.push(b.padStart(8, "0"));
+      return {
+        resume: String(n),
+        donnees: { n },
+        enonce: "Écrire " + n + " en base 2.",
+        indication: "Des 0 et des 1",
+        reponses,
+        explication: divisions(n, 2) + " On lit les restes de bas en haut : `" + b + "`.",
+      };
+    },
+
+    "hex-vers-dec"(hasard) {
+      const n = entier(hasard, 26, 4095);
+      const h = enBase(n, 16);
+      return {
+        resume: h,
+        donnees: { hexa: h },
+        enonce: "Convertir `" + h + "` (base 16) en base 10.",
+        indication: "Un nombre",
+        reponses: [String(n)],
+        explication: "On multiplie chaque chiffre par son poids (" + poidsDe(16, h.length) + "), puis on additionne : "
+          + sommeDetaillee(h, 16) + ".",
+      };
+    },
+
+    "dec-vers-hex"(hasard) {
+      const n = entier(hasard, 100, 4000);
+      const h = enBase(n, 16);
+      return {
+        resume: String(n),
+        donnees: { n },
+        enonce: "Écrire " + n + " en base 16.",
+        indication: "Des chiffres de 0 à 9 et des lettres de A à F",
+        reponses: [h],
+        explication: divisions(n, 16) + " On lit les restes de bas en haut : `" + h + "`.",
+      };
+    },
+
+    "bin-vers-hex"(hasard) {
+      const n = entier(hasard, 70, 4095);
+      const b = n.toString(2);
+      const paquets = enPaquets(b);
+      const h = enBase(n, 16);
+      return {
+        resume: b,
+        donnees: { binaire: b },
+        enonce: "Convertir `" + b + "` (base 2) en base 16.",
+        indication: "Des chiffres de 0 à 9 et des lettres de A à F",
+        reponses: [h],
+        explication: "On découpe en paquets de 4 bits en partant de la droite"
+          + (b.length % 4 ? " (on complète avec des 0 à gauche)" : "") + " : `" + paquets.join(" | ") + "`. Chaque paquet donne un chiffre : "
+          + liste(paquets.map((q) => "`" + q + "` donne " + enBase(parseInt(q, 2), 16))) + ". Le résultat est `" + h + "`.",
+      };
+    },
+
+    "hex-vers-bin"(hasard) {
+      const n = entier(hasard, 26, 4095);
+      const h = enBase(n, 16);
+      const paquets = h.split("").map((c) => parseInt(c, 16).toString(2).padStart(4, "0"));
+      const b = n.toString(2);
+      return {
+        resume: h,
+        donnees: { hexa: h },
+        enonce: "Convertir `" + h + "` (base 16) en base 2.",
+        indication: "Des 0 et des 1",
+        reponses: [b, paquets.join("")],
+        explication: "Chaque chiffre hexadécimal donne 4 bits : " + liste(h.split("").map((c, i) => "`" + c + "` donne `" + paquets[i] + "`"))
+          + ". On obtient `" + paquets.join(" ") + "`, soit `" + b + "`" + (paquets.join("") !== b ? " sans les 0 de tête." : "."),
+      };
+    },
+
+    "addition-binaire"(hasard) {
+      const a = entier(hasard, 9, 63);
+      const c = entier(hasard, 9, 63);
+      const s = a + c;
+      return {
+        resume: a.toString(2) + " + " + c.toString(2),
+        donnees: { a: a.toString(2), b: c.toString(2) },
+        enonce: "Calculer `" + a.toString(2) + " + " + c.toString(2) + "` en binaire (les deux nombres sont écrits en base 2).",
+        indication: "Des 0 et des 1",
+        reponses: [s.toString(2)],
+        explication: "On pose l'addition de droite à gauche, avec des retenues : 1 + 1 = `10` (j'écris 0, je retiens 1) et 1 + 1 + 1 = `11` (j'écris 1, je retiens 1). "
+          + "On trouve `" + s.toString(2) + "`. Vérification en base 10 : " + a + " + " + c + " = " + s + ".",
+      };
+    },
+
+    "addition-hex"(hasard) {
+      const a = entier(hasard, 40, 2000);
+      const c = entier(hasard, 20, 255);
+      const s = a + c;
+      const ha = enBase(a, 16);
+      const hc = enBase(c, 16);
+      const hs = enBase(s, 16);
+      return {
+        resume: ha + " + " + hc,
+        donnees: { a: ha, b: hc },
+        enonce: "Calculer `" + ha + " + " + hc + "` en hexadécimal (les deux nombres sont écrits en base 16).",
+        indication: "Des chiffres de 0 à 9 et des lettres de A à F",
+        reponses: [hs],
+        explication: colonnesHexa(ha, hc) + " Le résultat est `" + hs + "`. Vérification en base 10 : " + a + " + " + c + " = " + s + ".",
+      };
+    },
+
+    "fois-deux-binaire"(hasard) {
+      const n = entier(hasard, 5, 127);
+      const b = n.toString(2);
+      return {
+        resume: b,
+        donnees: { binaire: b },
+        enonce: "Écrire en binaire le double de `" + b + "` (base 2).",
+        indication: "Des 0 et des 1",
+        reponses: [b + "0"],
+        explication: "Multiplier par 2 décale tous les bits d'un rang vers la gauche : chaque poids double. On ajoute donc un 0 à droite : `"
+          + b + "0`. Vérification en base 10 : " + n + " × 2 = " + 2 * n + ".",
+      };
+    },
+
+    "nombre-de-bits"(hasard) {
+      // Une fois sur quatre, une puissance de 2 pile : le piege de 256, qui demande 9 bits.
+      const n = hasard() < 0.25 ? Math.pow(2, entier(hasard, 3, 12)) : entier(hasard, 3, 5000);
+      const k = n.toString(2).length;
+      return {
+        resume: String(n),
+        donnees: { n },
+        enonce: "Combien de bits faut-il pour écrire " + n + " en binaire ?",
+        indication: "Un nombre",
+        reponses: [String(k)],
+        explication: "On cherche la première puissance de 2 strictement plus grande que " + n + " : "
+          + puissance(k - 1) + " = " + Math.pow(2, k - 1) + " ≤ " + n + " < " + puissance(k) + " = " + Math.pow(2, k)
+          + ". Il faut donc " + k + " bits.",
+      };
+    },
+
+    "base-b-vers-dec"(hasard) {
+      const b = entier(hasard, 3, 9);
+      const chiffres = [entier(hasard, 1, b - 1), entier(hasard, 0, b - 1), entier(hasard, 0, b - 1)];
+      const ecrit = chiffres.join("");
+      const n = parseInt(ecrit, b);
+      return {
+        resume: ecrit + " base " + b,
+        donnees: { chiffres: ecrit, base: b },
+        enonce: "Convertir `" + ecrit + "` (base " + b + ") en base 10.",
+        indication: "Un nombre",
+        reponses: [String(n)],
+        explication: "En base " + b + ", les poids sont 1, " + b + ", " + b * b + "... On multiplie chaque chiffre par son poids : "
+          + sommeDetaillee(ecrit, b) + ".",
+      };
+    },
+
+    "dec-vers-base-b"(hasard) {
+      const b = entier(hasard, 3, 9);
+      const n = entier(hasard, 10, 200);
+      const ecrit = enBase(n, b);
+      return {
+        resume: n + " base " + b,
+        donnees: { n, base: b },
+        enonce: "Écrire " + n + " en base " + b + ".",
+        indication: "Des chiffres de 0 à " + (b - 1),
+        reponses: [ecrit],
+        explication: divisions(n, b) + " On lit les restes de bas en haut : `" + ecrit + "`.",
+      };
+    },
   };
+
+  // --- Outils des questions sur les bases -----------------------------------------
+
+  // Les poids des bits a 1, du plus grand au plus petit : 77 donne [64, 8, 4, 1].
+  function bits1(n) {
+    const p = [];
+    for (let poidsCourant = 1; poidsCourant <= n; poidsCourant *= 2) if (n & poidsCourant) p.unshift(poidsCourant);
+    return p;
+  }
+
+  // L'ecriture de n en base b, chiffres en majuscules.
+  function enBase(n, b) {
+    return n.toString(b).toUpperCase();
+  }
+
+  // Les divisions successives de n par b, une par ligne d'explication.
+  function divisions(n, b) {
+    const etapes = [];
+    let q = n;
+    do {
+      const r = q % b;
+      const suivant = Math.floor(q / b);
+      etapes.push(q + " = " + suivant + " × " + b + " + " + r + (r > 9 ? " (" + enBase(r, b) + ")" : ""));
+      q = suivant;
+    } while (q > 0);
+    return "Divisions successives par " + b + " : " + etapes.join(" ; ") + ".";
+  }
+
+  // "256, 16, 1" pour 3 chiffres en base 16.
+  function poidsDe(b, longueur) {
+    const p = [];
+    for (let i = longueur - 1; i >= 0; i--) p.push(Math.pow(b, i));
+    return p.join(", ");
+  }
+
+  // "2 × 256 + 10 × 16 + 3 = 675" pour 2A3 en base 16.
+  function sommeDetaillee(ecrit, b) {
+    const k = ecrit.length;
+    const termes = ecrit.split("").map((c, i) => parseInt(c, b) + " × " + Math.pow(b, k - 1 - i));
+    return termes.join(" + ") + " = " + parseInt(ecrit, b);
+  }
+
+  // L'addition hexadecimale posee, colonne par colonne, de droite a gauche.
+  function colonnesHexa(ha, hb) {
+    const a = ha.split("").reverse();
+    const b = hb.split("").reverse();
+    const phrases = [];
+    let retenue = 0;
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const x = i < a.length ? parseInt(a[i], 16) : 0;
+      const y = i < b.length ? parseInt(b[i], 16) : 0;
+      const somme = x + y + retenue;
+      // Un chiffre au-dela de 9 est montre avec sa valeur : "A (10)".
+      const montrer = (v) => (v > 9 ? enBase(v, 16) + " (" + v + ")" : String(v));
+      const termes = [montrer(x), montrer(y)].concat(retenue ? ["1"] : []).join(" + ");
+      const chiffre = enBase(somme % 16, 16);
+      phrases.push(somme >= 16
+        ? termes + " = " + somme + " = 16 + " + (somme - 16) + " : j'écris " + chiffre + ", je retiens 1"
+        : termes + " = " + somme + " : j'écris " + chiffre);
+      retenue = somme >= 16 ? 1 : 0;
+    }
+    if (retenue) phrases.push("la dernière retenue s'écrit à gauche : 1");
+    return "On pose l'addition de droite à gauche, comme en base 10, mais on retient dès 16 : " + phrases.join(" ; ") + ".";
+  }
+
+  // Les paquets de 4 bits, en partant de la droite, le premier complete par des 0.
+  function enPaquets(b) {
+    const complet = b.padStart(Math.ceil(b.length / 4) * 4, "0");
+    return complet.match(/.{4}/g);
+  }
 
   // --- Outils des questions de programmation ----------------------------------
 
